@@ -1,0 +1,110 @@
+<html>
+<head>
+<title>String Functions Demonstration</title>
+<style>
+  body {
+    background: linear-gradient(to bottom right, #e3f2fd, #bbdefb);
+    margin: 0;
+    padding: 20px;
+  }
+  h2 {
+    color: #0d47a1;
+    text-align: center;
+  }
+  label {
+    display: block;
+    margin: 10px auto 5px;
+    width: 80%;
+    font-weight: 500;
+  }
+  input {
+    display: block;
+    margin: 0 auto 10px;
+    width: 80%;
+    padding: 8px;
+    font-size: 1em;
+    border-radius: 6px;
+    border: 1px solid #90caf9;
+  }
+  button {
+    background-color: #0d47a1;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    display: block;
+    margin: 15px auto;
+    font-size: 1em;
+  }
+  button:hover {
+    background-color: #002171;
+  }
+  #output {
+    background-color: #e3f2fd;
+    padding: 15px;
+    border-radius: 8px;
+    margin-top: 20px;
+    width: 85%;
+    margin-left: auto;
+    margin-right: auto;
+    border: 1px solid #90caf9;
+    line-height: 1.6;
+  }
+</style>
+</head>
+<body>
+
+<h2>String Functions</h2>
+
+<label for="string1">Enter the first string:</label>
+<input type="text" id="string1" placeholder="Enter first string">
+
+<label for="string2">Enter the second string:</label>
+<input type="text" id="string2" placeholder="Enter second string">
+
+<button onclick="performStringFunctions()">Perform String Functions</button>
+
+<div id="output"></div>
+
+<script>
+function performStringFunctions() {
+  const string1 = document.getElementById("string1").value;
+  const string2 = document.getElementById("string2").value;
+  let output = "<b>Results of String Functions:</b><br><br>";
+
+  // Function 1: length
+  output += `Length of first string: ${string1.length}<br>`;
+  output += `   Length of second string: ${string2.length}<br><br>`;
+
+  // Function 2: toUpperCase()
+  output += ` First string in uppercase: ${string1.toUpperCase()}<br><br>`;
+
+  // Function 3: toLowerCase()
+  output += ` Second string in lowercase: ${string2.toLowerCase()}<br><br>`;
+
+  // Function 4: concat()
+  output += ` Concatenated string: ${string1.concat(" ", string2)}<br><br>`;
+
+  // Function 5: replace()
+  output += ` Replace 'a' with '@' in first string: ${string1.replace(/a/g, "@")}<br><br>`;
+
+  // Function 6: trim()
+  output += `Trimmed first string (removes extra spaces): "${string1.trim()}"<br><br>`;
+
+  // Function 7: includes()
+  output += ` Does first string include "${string2}"? → ${string1.includes(string2)}<br><br>`;
+
+  // Function 8: indexOf()
+  output += ` Index of first occurrence of 'a' in first string: ${string1.indexOf("a")}<br><br>`;
+
+  // Function 9: slice()
+  output += `Slice first string (first 5 characters): ${string1.slice(0, 5)}<br><br>`;
+
+
+  document.getElementById("output").innerHTML = output;
+}
+</script>
+
+</body>
+</html>

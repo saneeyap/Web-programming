@@ -1,0 +1,186 @@
+<html>
+<head>
+  <title>PROGRAM 12</title>
+  <style>
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: #f5f7fa;
+      margin: 0;
+      padding: 20px;
+    }
+    .container {
+      max-width: 700px;
+      margin: auto;
+      background: white;
+      padding: 25px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+    h1 {
+      text-align: center;
+      color: #2c3e50;
+    }
+    .info {
+      text-align: center;
+      color: #555;
+      margin-bottom: 20px;
+    }
+    .question {
+      margin-bottom: 20px;
+      padding: 10px;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      background: #fafafa;
+    }
+    .question p {
+      margin-bottom: 10px;
+      font-weight: bold;
+    }
+    label {
+      display: block;
+      margin: 5px 0;
+    }
+    button {
+      background-color: #2c3e50;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      margin: 10px 5px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #1a252f;
+    }
+    .result {
+      text-align: center;
+      font-size: 18px;
+      font-weight: bold;
+      margin-top: 20px;
+    }
+    .hidden {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Online Exam</h1>
+    <p class="info">Answer all 6 questions and click <b>Submit</b> to see your score.</p>
+
+    <form id="examForm">
+    
+      <div class="question">
+        <p>1. HTML stands for?</p>
+        <label><input type="radio" name="q1" value="B"> Hyper Text Markup Language</label>
+        <label><input type="radio" name="q1" value="A"> High Text Markup Language</label>
+        <label><input type="radio" name="q1" value="C"> Home Tool Markup Language</label>
+      </div>
+
+   
+      <div class="question">
+        <p>2. CSS is used for?</p>
+        <label><input type="radio" name="q2" value="A"> Styling webpages</label>
+        <label><input type="radio" name="q2" value="B"> Database</label>
+        <label><input type="radio" name="q2" value="C"> Server</label>
+      </div>
+
+      
+      <div class="question">
+        <p>3. JavaScript single-line comment?</p>
+        <label><input type="radio" name="q3" value="B">//</label>
+        <label><input type="radio" name="q3" value="A">/* */</label>
+        <label><input type="radio" name="q3" value="C">&lt;!-- --&gt;</label>
+      </div>
+
+   
+      <div class="question">
+        <p>4. Which tag is used for images?</p>
+        <label><input type="radio" name="q4" value="A">&lt;img&gt;</label>
+        <label><input type="radio" name="q4" value="B">&lt;image&gt;</label>
+        <label><input type="radio" name="q4" value="C">&lt;pic&gt;</label>
+      </div>
+
+      
+      <div class="question">
+        <p>5. Which tag creates link?</p>
+        <label><input type="radio" name="q5" value="A">&lt;a&gt;</label>
+        <label><input type="radio" name="q5" value="B">&lt;href&gt;</label>
+        <label><input type="radio" name="q5" value="C">&lt;link&gt;</label>
+      </div>
+
+      <div class="question">
+        <p>6. CSS means?</p>
+        <label><input type="radio" name="q6" value="A"> Cascading Style Sheets</label>
+        <label><input type="radio" name="q6" value="B"> Computer Style Sheets</label>
+        <label><input type="radio" name="q6" value="C"> Colorful Sheet Styles</label>
+      </div>
+
+      <div style="text-align:center;">
+        <button type="button" onclick="submitExam()">Submit</button>
+        <button type="reset">Reset</button>
+      </div>
+    </form>
+
+    <div id="popupBox" class="hidden"
+         style="position:fixed; top:25%; left:50%;background:white; padding:20px; border-radius:10px; border:2px solid #333;width:320px; text-align:center;">
+      <h3>Correct Answers</h3>
+      <p id="correctBox"></p>
+      <button onclick="closePopup()">OK</button>
+    </div>
+
+    <div id="result" class="result hidden"></div>
+  </div>
+
+  <script>
+    function submitExam() {
+      const answers = {
+        q1: "B",        
+	q2: "A",
+        q3: "B", 
+        q4: "A",
+        q5: "A",
+        q6: "A" 
+      };
+
+      const form = document.getElementById("examForm");
+      const total = 6;
+      let score = 0;
+
+      for (let i = 1; i <= total; i++) {
+        if (!form["q" + i].value) {
+          alert("Please answer all questions before submitting.");
+          return;
+        }
+      }
+
+      for (let i = 1; i <= total; i++) {
+        const selected = form["q" + i].value;
+        if (selected === answers["q" + i]) score++;
+      }
+
+      const percent = (score / total) * 100;
+
+      const result = document.getElementById("result");
+      result.classList.remove("hidden");
+      result.innerHTML = "You scored " + score + " out of " + total +
+                         " (" + percent.toFixed(0) + "%)";
+
+      const correctText = `
+        1. Hyper Text Markup Language<br>
+        2. Styling Webpages<br>
+        3. // <br>
+        4. &lt;img&gt;<br>
+        5. &lt;a&gt;<br>
+        6. Cascading Style Sheets<br>
+      `;
+      document.getElementById("correctBox").innerHTML = correctText;
+      document.getElementById("popupBox").classList.remove("hidden");
+    }
+
+    function closePopup() {
+      document.getElementById("popupBox").classList.add("hidden");
+    }
+  </script>
+</body>
+</html>

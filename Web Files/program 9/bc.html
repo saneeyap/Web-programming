@@ -1,0 +1,39 @@
+
+<html>
+<head>
+
+<style>
+body { font-family: serif; }
+#box { width: 400px;
+height: 400px;
+margin: 50px auto;
+padding: 20px;
+text-align: center;
+border: 1px solid #ccc;}
+</style>
+
+</head>
+<body>
+<br><br>
+<div id="box"><br><br><br>
+<p><b><h2>Click HERE to change the colour!!!</div></h2></b></p> 
+</div>
+
+<script>
+
+const box = document.getElementById('box');
+
+box.addEventListener('mouseover', changecol)
+
+function changecol() {
+
+const colors = ['#FEE7FA', '#FCBBF1', '#F863DF', '#F40BCD', '#C809A8','#9C0783'];
+
+const randomColor = colors[Math.floor(Math.random() * colors.length)];
+
+box.style.backgroundColor = randomColor; };
+
+</script>
+
+</body> 
+</html>

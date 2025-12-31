@@ -1,0 +1,85 @@
+<html >
+<head>
+<title>Math Functions</title>
+<style>
+  body {
+    background color: linear-gradient(to bottom right, #fdfbfb, #ebedee);
+    margin: 0;
+    padding: 20px;
+  }
+  h2 {
+    color: #2b5797;
+    text-align: center;
+  }
+  label, input {
+    display: block;
+    margin: 8px auto;
+    width: 80%;
+  }
+  input {
+    padding: 6px;
+    font-size: 1em;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+  }
+  button {
+    background-color: #2b5797;
+    color: white;
+    padding: 8px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    display: block;
+    margin: 10px auto;
+  }
+  button:hover {
+    background-color: #1e3d73;
+  }
+  #mathOutput {
+    background-color: #f5f5f5;
+    padding: 15px;
+    border-radius: 8px;
+    margin-top: 20px;
+    width: 80%;
+    margin-left: auto;
+    margin-right: auto;
+    border: 1px solid #ddd;
+  }
+</style>
+</head>
+<body>
+
+<h2>Math Functions </h2>
+
+<label>Enter Numbers (comma-separated):</label>
+<input type="text" id="numbers">
+
+<button onclick="performMathFunctions()">Perform Math Functions</button>
+
+<div id="mathOutput"></div>
+
+<script>
+function performMathFunctions() {
+  const nums = document.getElementById("numbers").value.split(",").map(Number);
+  let out = "<b>Results of Math Functions:</b><br><br>";
+
+  out += `Rounded values: [${nums.map(n => Math.round(n)).join(", ")}]<br><br>`;
+  out += `Ceiling values: [${nums.map(n => Math.ceil(n)).join(", ")}]<br><br>`;
+  out += `Floored values: [${nums.map(n => Math.floor(n)).join(", ")}]<br><br>`;
+  out += `Truncated values: [${nums.map(n => Math.trunc(n)).join(", ")}]<br><br>`;
+  out += `Signs: [${nums.map(n => Math.sign(n)).join(", ")}]<br><br>`;
+  out += `Squares: [${nums.map(n => Math.pow(n, 2)).join(", ")}]<br><br>`;
+  out += `Square roots: [${nums.map(n => Math.sqrt(Math.abs(n))).join(", ")}]<br><br>`;
+  out += `Absolute values: [${nums.map(n => Math.abs(n)).join(", ")}]<br><br>`;
+  out += `Natural log: [${nums.map(n => Math.log(Math.abs(n) || 1).toFixed(3)).join(", ")}]<br><br>`;
+  out += `Log10 values: [${nums.map(n => Math.log10(Math.abs(n) || 1).toFixed(3)).join(", ")}]<br><br>`;
+  out += `Minimum number: ${Math.min(...nums)}<br>`;
+  out += `Maximum number: ${Math.max(...nums)}<br><br>`;
+  out += `Random number (0–1): ${Math.random().toFixed(4)}<br>`;
+
+  document.getElementById("mathOutput").innerHTML = out;
+}
+</script>
+
+</body>
+</html>

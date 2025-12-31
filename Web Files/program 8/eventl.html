@@ -1,0 +1,31 @@
+<html>
+  <body bgcolor="beige">
+    <center><br><br><br>
+      <h2>
+        <p>Your Every Interaction is Tracked Here! </p>
+      </h2>
+      <h1><button id="btn">click Me</button></h1>
+
+      <p id='disp'><h2></p>
+
+      <script>
+        var x = document.getElementById("btn");
+        x.addEventListener("mouseover", mOn);
+        x.addEventListener("click", mClick);
+        x.addEventListener("mouseout", mMiss);
+
+        function mOn() {
+          document.getElementById('disp').innerHTML += "Didn't click :(<br>";
+        }
+
+        function mClick() {
+          document.getElementById('disp').innerHTML += "Yay, you Clicked :) <br>";
+        }
+
+        function mMiss() {
+          document.getElementById('disp').innerHTML += "Oops, you missed it! <br>";
+        }
+      </script>
+    </center>
+  </body>
+</html>

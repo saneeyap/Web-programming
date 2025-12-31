@@ -1,0 +1,62 @@
+<html> 
+<head> 
+ <title>MCA Registration Form</title> 
+</head> 
+<body> 
+ <h3><center><font color="red">MASTER OF COMPUTER APPLICATION (2025- 27)<br><u>REGISTRATION FORM</u></font></center></h3> 
+<form> 
+ <h2><font color="red">1. Personal Details</font></h2> 
+ <hr> 
+ <label for="firstName">First Name :</label> 
+ <input type="text" id="firstName" name="firstName" required size="50"><br><br> 
+ <label for="lastName"> Last Name :</label> 
+ <input type="text" id="lastName" name="lastName" required size="50"><br><br> 
+ <label for="dob">Date of Birth:</label> 
+ <input type="date" id="dob" name="dob" required><br><br> 
+ <label>Gender:</label> 
+ <input type="radio" id="male" name="gender" value="Male" required>  <label for="male">Male</label> 
+ <input type="radio" id="female" name="gender" value="Female">  <label for="female">Female</label> 
+ <input type="radio" id="other" name="gender" value="Other"> 
+ <label for="other">Other</label><br><br> 
+ <label for="fatherName"> Father's Name :</label> 
+ <input type="text" id="fatherName" name="fatherName" required size="50"><br><br>
+ <label for="motherName"> Mother's Name :</label> 
+ <input type="text" id="motherName" name="motherName" required size="50"><br><br> 
+ <label for="nationality">Nationality:</label> 
+ <input type="text" id="nationality" name="nationality" value="Indian" required  size="25"><br><br> 
+ <h2><font color="red">2. Contact Information</font></h2> 
+ <hr> 
+ <label for="email">Email Address:</label> 
+ <input type="email" id="email" name="email" required size="50"><br><br> 
+ <label for="phone">Mobile Number:</label> 
+ <input type="tel" id="phone" name="phone" pattern="[0-9]{10}" title="Ten digits       phone number"  required><br><br> 
+ <label for="address">Permanent Address:</label><br> 
+ <textarea id="address" name="address" rows="4" cols="50" required></textarea><br><br>   
+ <h2><font color="red">3. Academic Details (MCA Eligibility)</font></h2> 
+ <hr> 
+ <label for="Degree">Undergraduate Degree:</label> 
+ <select id="Degree" name="Degree" required> 
+ <option value="">-- Select Degree --</option> 
+ <option value="BCA">BCA</option> 
+ <option value="BScCS">B.Sc. Computer Science</option> 
+ <option value="BScIT">B.Sc. Information Technology</option> 
+ <option value="BTechCS">B.Tech/BE in CS/IT</option> 
+ <option value="Other">Other (Must have Maths as a subject)</option>  </select><br><br>
+ <label for="Percentage">UG Percentage/CGPA:</label> 
+ <input type="text" id="Percentage" name="Percentage" required><br><br> 
+ <label for="entranceExam">MCA Entrance Exam Taken (if any):</label> 
+ <input type="text" id="entranceExam" name="entranceExam" size="30"><br><br> 
+ <label for="Rank">Exam Score/Rank:</label> 
+ <input type="number" id="Rank" name="Rank"><br><br> 
+ <h2><font color="red">4. Declaration</font></h2> 
+ <hr> 
+ <input type="checkbox" id="declaration" name="declaration" required> 
+ <label for="declaration"> 
+ I hereby declare that all the information provided above is accurate and complete to the best of  my knowledge and belief. I understand that any false or misleading information may lead to the  cancellation of my candidature or admission at any stage. I agree to abide by the rules and  regulations of the college. 
+ </label><br><br> 
+ <input type="submit" value="Submit Registration"> 
+ <input type="reset" value="Clear Form"> 
+</form> 
+</body> 
+</html> 
+

@@ -1,0 +1,23 @@
+.header { 
+ background-color: #072F5F; 
+ color: white;  
+ padding: 20px ; 
+ text-align: center;  
+ } 
+ .container { 
+ width: 90%; 
+ margin: auto; 
+ padding: 40px ; 
+ }
+ .attraction-box { 
+ background: white; 
+ padding: 20px; 
+ margin-bottom: 20px; 
+ box-shadow: 0 4px 8px ; 
+ } 
+ .cultural-box { 
+ background: white; 
+ padding: 20px; 
+ margin-bottom: 20px; 
+ box-shadow: 0 4px 8px ; 
+ } 

@@ -1,0 +1,44 @@
+<html>
+<head>
+<title>MITS College</title>
+<style>
+.mainContainer {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+}
+.topFrame {
+  height: 120px;
+  border: 0;
+}
+.bottomContainer {
+  display: flex;
+  flex: 1;
+}
+.leftFrame {
+  width: 250px;
+  border: 0;
+}
+.rightFrame {
+  flex: 1;
+  border: 0;
+}
+</style>
+</head>
+
+<body>
+<div class="mainContainer">
+
+  <iframe src="header.html" name="header" class="topFrame" scrolling="no"></iframe>
+
+  <div class="bottomContainer">
+
+    <iframe src="menu.html" name="menu" class="leftFrame"></iframe>
+
+    <iframe src="home.html" name="contentFrame" class="rightFrame"></iframe>
+
+  </div>
+
+</div>
+</body>
+</html>
